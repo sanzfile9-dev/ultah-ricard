@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ucapan ultah</title>
+<style>
+* { margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(-45deg, #0f0f23, #1a1a3a, #0a0a2a, #2a1a4a);
+  background-size: 400% 400%;
+  animation: gradientbg 12s ease infinite;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+  text-transform: lowercase;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0,255,255,0.12) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0,255,255,0.12) 2px, transparent 2px);
+  background-size: 50px 50px;
+  z-index: 1;
+}
+
+@keyframes gradientbg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  z-index: 10;
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  animation: fade 0.5s ease;
+}
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.slide.active { display: block; }
+
+h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 35px rgba(0, 255, 255, 0.9), 0 0 60px rgba(255, 0, 255, 0.7);
+  animation: glowtext 2.5s ease-in-out infinite;
+}
+@keyframes glowtext {
+  0%, 100% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 50px rgba(255, 0, 255, 0.6); }
+  50% { text-shadow: 0 0 45px rgba(255, 0, 255, 0.9), 0 0 70px rgba(0, 255, 255, 0.7); }
+}
+h2 { font-size: 27px; margin-bottom: 15px; text-shadow: 0 0 15px rgba(0,255,255,0.5); }
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 12px 0;
+  opacity: 0.95;
+  text-align: left;
+  min-height: 100px;
+}
+
+/* kursor ketik kedip */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  background: #00f5ff;
+  animation: blink 0.7s infinite;
+  margin-left: 2px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.box {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 24px;
+  margin: 24px 0;
+  border: 3px solid;
+  border-image: linear-gradient(45deg, #00f5ff, #ff00ff, #00f5ff) 1;
+  box-shadow: 0 0 35px rgba(0, 255, 255, 0.5), 0 0 60px rgba(255, 0, 255, 0.3);
+  animation: borderglow 3.5s ease infinite;
+}
+@keyframes borderglow {
+  0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), 0 0 50px rgba(255, 0, 255, 0.3); }
+  50% { box-shadow: 0 0 45px rgba(255, 0, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.4); }
+}
+
+input {
+  padding: 15px 20px;
+  border-radius: 50px;
+  border: 3px solid rgba(0, 255, 255, 0.7);
+  background: rgba(0,0,0,0.45);
+  color: white;
+  width: 80%;
+  font-size: 18px;
+  text-align: center;
+  margin: 20px 0;
+  outline: none;
+  text-transform: lowercase;
+  box-shadow: 0 0 20px rgba(0,255,255,0.3);
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 15px 34px;
+  background: linear-gradient(90deg, #00f5ff, #ff00ff, #00f5ff);
+  background-size: 200% 200%;
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.7);
+  animation: btnmove 3s linear infinite;
+}
+@keyframes btnmove { 0%{background-position:0%} 100%{background-position:200%} }
+
+.cake { font-size: 90px; animation: bounce 1.2s ease-in-out infinite; filter: drop-shadow(0 0 25px #ffcc00); }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.05); }
+}
+
+/* bintang jatuh bonus */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px white;
+  animation: fall 4s linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-100vh); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- input nama -->
+<div class="slide active" id="inputslide">
+  <h1>hai siapa nih? 😎</h1>
+  <p style="text-align:center">ketik nama dulu biar gak generik</p>
+  <input type="text" id="nama" placeholder="nama kamu...">
+  <br>
+  <button class="btn" onclick="mulai()">gas buka ucapan 'n</button>
+</div>
+
+<!-- slide 1 -->
+<div class="slide">
+  <h1>happy birthday</h1>
+  <h1 id="namatampil">ricard</h1>
+  <p style="text-align:center">5 juli 2026 | 16 tahun</p>
+  <button class="btn" onclick="next()">lanjut 'n</button>
+</div>
+
+<!-- slide 2 - kata asli + efek ketik -->
+<div class="slide">
+  <h2>selamat ulang tahun <span id="namatampil2">ricard</span>!</h2>
+  <div class="box">
+    <p id="ketik"></p><span class="cursor"></span>
+  </div>
+  <button class="btn" onclick="next()">lanjut 'n</button>
+</div>
+
+<!-- slide 3 -->
+<div class="slide">
+  <h2>prestasi <span id="namatampil3">ricard</span></h2>
+  <div class="box">
+    <p style="text-align:center"><b>akademik:</b> osn 🏆</p>
+    <p style="text-align:center"><b>non akademik:</b> pramuka 🌟</p>
+  </div>
+  <p style="text-align:center">mantap ceo batu giok</p>
+  <button class="btn" onclick="next()">ke akhir 'n</button>
+</div>
+
+<!-- slide 4 -->
+<div class="slide">
+  <div class="cake">🎂✨</div>
+  <h1>make a wish <span id="namatampil4">ricard</span>!</h1>
+  <h2>pejemin mata, tiup lilinnya</h2>
+  <p style="text-align:center; margin-top:20px">from: syahri & qian</p>
+  <button class="btn" onclick="ulang()">ulangi lagi ↻</button>
+</div>
+
+<script>
+let slide = 0;
+const slides = document.querySelectorAll('.slide');
+const teksasli = "hai selamat ulang tahun! doa terbaik untuk mu maaf tidak bisa merayakan langsung di hadapanmu, tapi segenap hati mengucapkan selamat bertambah usia semoga hal baik selalu beriringan dengan mu, semoga semesta senantiasa berpihak padamu, semoga jalanmu untuk mencapai masa depan yang cerah di permudahkan, teruslah melangkah &bahagia aku akan selalu bangga atas setiap proses yang sudah kamu lalui. selamat berkelana. i will always support u";
+
+function mulai() {
+  let nama = document.getElementById('nama').value.toLowerCase();
+  if(nama.trim() === '') nama = 'ricard';
+  
+  document.getElementById('namatampil').innerText = nama;
+  document.getElementById('namatampil2').innerText = nama;
+  document.getElementById('namatampil3').innerText = nama;
+  document.getElementById('namatampil4').innerText = nama;
+  
+  slides[0].classList.remove('active');
+  slide = 1;
+  slides[slide].classList.add('active');
+}
+
+function next() {
+  slides[slide].classList.remove('active');
+  slide++;
+  if(slide >= slides.length) slide = slides.length-1;
+  slides[slide].classList.add('active');
+  
+  // kalau masuk slide ketik, jalanin animasi ketik
+  if(slide === 2) {
+    ketikan(0);
+  }
+  
+  // kalau masuk slide terakhir, bikin bintang jatuh
+  if(slide === 4) {
+    bikinbintang();
+  }
+}
+
+let i = 0;
+function ketikan(index) {
+  if(index < teksasli.length) {
+    document.getElementById('ketik').innerHTML += teksasli.charAt(index);
+    setTimeout(() => ketikan(index + 1), 40); // 40ms per huruf, bisa diganti lebih cepet
+  }
+}
+
+function bikinbintang() {
+  for(let s=0; s<20; s++) {
+    let star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random()*100 + '%';
+    star.style.animationDelay = Math.random()*4 + 's';
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 5000);
+  }
+}
+
+function ulang() {
+  slides[slide].classList.remove('active');
+  slide = 0;
+  document.getElementById('nama').value = '';
+  document.getElementById('ketik').innerHTML = '';
+  i = 0;
+  slides[slide].classList.add('active');
+}
+</script>
+</body>
+</html>
